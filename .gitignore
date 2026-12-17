@@ -93,3 +93,8 @@ chain_results/
 .project
 .pydevproject
 .settings/
+# local-only: real Snowflake credentials, dbt user id, course material
+airbnb/profiles.yml
+profiles.yml
+.user.yml
+_course_resources/

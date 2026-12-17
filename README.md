@@ -1,78 +1,33 @@
 # dbt101
 
-A concise learning guide for dbt (data build tool). This repository contains notes,
-exercises, and recommended next steps to learn dbt fundamentals and best practices.
+Notes and a starter project from working through nordquant's *Complete dbt Bootcamp: Zero to Hero* course, using dbt Core on a Snowflake trial account.
 
-## Overview
+Status: learning sandbox — last commit 2026-02-19. Snowflake and dbt setup are done; the `airbnb` project still holds only the two example models from `dbt init`.
 
-dbt helps analytics engineers transform data in the warehouse using SQL and
-software engineering best practices. This guide walks through core concepts,
-practical exercises, and resources to become productive with dbt.
+## What's inside
 
-## Prerequisites
+- `document/001_snowflake_registration.md` — Snowflake trial signup and the course's setup helper
+- `document/002_setup_dbt.md` — install with uv, `dbt init --skip-profile-setup`, `dbt debug`
+- `airbnb/` — the dbt project (profile `airbnb`, example models materialized as views)
+- Course resources (SQL for loading the Airbnb data from S3, `EXAMPLE-profiles.yml`) are not copied here; get them from the course's companion repo `nordquant/complete-dbt-bootcamp-zero-to-hero` on GitHub
+- `pyproject.toml` / `uv.lock` — the course's pinned stack: dbt-core 1.11, dbt-snowflake, dbt-autofix, dagster-dbt, dagster-webserver
+- `.devcontainer/` — the course's dev container (Python 3.13 + uv)
 
-- Basic SQL knowledge
-- Git and GitHub familiarity
-- A data warehouse (e.g., Postgres, BigQuery, Redshift, Snowflake)
-- Python 3.8+ (for `dbt-core` installs)
-
-## Quick setup (macOS)
-
-Create and activate a virtual environment, then install dbt for your adapter:
+## Quick start
 
 ```bash
-python3 -m venv .venv
+uv sync
 source .venv/bin/activate
-pip install --upgrade pip
-# Example for Postgres
-pip install dbt-postgres
+dbt --version
+
+cd airbnb
+# put your own profiles.yml here (start from the course's EXAMPLE-profiles.yml)
+dbt debug
+dbt run && dbt test
 ```
 
-Initialize a new dbt project:
+`airbnb/profiles.yml` holds your Snowflake account and private key. It is listed in `.gitignore`; keep it out of git.
 
-```bash
-mkdir my_dbt_project && cd my_dbt_project
-dbt init my_dbt_project
-```
+## Related repos
 
-Configure your `profiles.yml` with connection details to your warehouse.
-
-## Suggested learning path
-
-1. Basics
-	- Create simple models in `models/`
-	- Run `dbt run` and `dbt test`
-	- Use `ref()` and understand model compilation
-2. Materializations
-	- Learn `view`, `table`, and incremental strategies
-3. Testing & Documentation
-	- Add schema tests, custom tests, and document models with `docs` blocks
-	- Run `dbt docs generate` and `dbt docs serve`
-4. Macros & Jinja
-	- Write reusable SQL with macros and Jinja templating
-5. Sources, Seeds & Snapshots
-	- Declare sources, use `seeds/`, and capture slowly changing data with snapshots
-6. CI/CD & Packaging
-	- Automate dbt runs in CI, publish docs, and use packages
-
-## Exercises (practical)
-
-- Exercise 1: Build a staging model that selects and casts raw columns
-- Exercise 2: Add tests for nulls and uniqueness on key columns
-- Exercise 3: Create a documented analytics model and generate docs
-
-## Resources
-
-- Official docs: https://docs.getdbt.com/
-- dbt Learn: https://learn.getdbt.com/
-- dbt Slack and community forums
-
-## Contributing
-
-Add exercises, sample queries, or example `profiles.yml` (without secrets).
-Open issues or submit PRs for improvements.
-
----
-
-If you'd like, I can add a sample `profiles.yml` template, example exercises,
-or a small demo project inside this repo. Which would you prefer next?
+- mcp101 — its README wires a local dbt project into VS Code and Continue through `dbt-mcp`
